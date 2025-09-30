@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ABINASH PRASAD — THE MAN  WHO RULES MY HEART</title>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<style>
+  :root{
+    --bg:#08060a;
+    --accent:#d68f5a;
+    --glass: rgba(255,255,255,0.06);
+    --white: #f6f5f3;
+    --soft: rgba(246,245,243,0.06);
+    --transition: 600ms cubic-bezier(.2,.9,.3,1);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+  .stage{height:100vh;width:100vw;overflow:hidden;position:relative}
+
+/* slides container */
+  .slides{
+    height:100%; width:100%;
+    scroll-snap-type: y mandatory;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  section.slide{
+    height:100vh; width:100%;
+    position:relative; display:flex; align-items:center; justify-content:center;
+    scroll-snap-align:center;
+    padding:3rem;
+  }
+
+/* common cinematic overlay */
+  .cinema-overlay{
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.45));
+    mix-blend-mode:multiply;
+  }
+
+/* Intro */
+  .intro{
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(255,180,120,0.06) 0 12%, transparent 30%),
+      radial-gradient(ellipse at 85% 70%, rgba(150,200,255,0.04) 0 12%, transparent 30%),
+      linear-gradient(180deg,#0b0b0f 0%, #050406 100%);
+    display:flex; flex-direction:column; gap:1rem; align-items:center; justify-content:center;
+  }
+  .title{
+    font-size: clamp(36px, 7vw, 120px);
+    letter-spacing: 6px;
+    font-weight:800;
+    text-transform:uppercase;
+    position:relative;
+    filter: drop-shadow(0 8px 25px rgba(214,143,90,0.12));
+  }
+  /* glitch / random bars */
+  .title .bar {
+    display:inline-block; position:relative;
+    overflow:hidden;
+  }
+  .glitch-bars{
+    position:absolute; inset:0; pointer-events:none;
+    mix-blend-mode:screen; opacity:0.25;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 6px);
+    animation: bars-move 4s linear infinite;
+  }
+  @keyframes bars-move{
+    0%{transform: translateX(0)}
+    100%{transform: translateX(-300px)}
+  }
+
+  .subtitle{
+    font-size: clamp(12px, 1.4vw, 20px);
+    opacity:0.9; margin-top:.5rem;
+    text-transform:uppercase; letter-spacing:2px;
+  }
+
+  /* dramatic fire+ice animated bands */
+  .bg-fire-ice{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255,140,60,0.12), transparent 8%),
+      radial-gradient(circle at 90% 85%, rgba(150,200,255,0.10), transparent 12%);
+    filter: blur(36px);
+    animation: breathe 10s ease-in-out infinite;
+    mix-blend-mode:screen;
+  }
+  @keyframes breathe{
+    0%,100%{transform: scale(1); opacity:1}
+    50%{transform: scale(1.02); opacity:0.9}
+  }
+
+  /* Mountains Slide */
+  .mountains{
+    display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center;
+    background: linear-gradient(180deg,#04111b 0%, #06131a 60%, #021014 100%);
+    padding:6rem;
+  }
+  .mountains .photo{
+    width:100%; height:70vh; border-radius:18px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; position:relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.04);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+  }
+  .pulse{
+    animation: heartbeat 2s ease-in-out infinite;
+    transform-origin:center;
+    position:relative;
+  }
+  @keyframes heartbeat{
+    0%{transform:scale(1); box-shadow:0 0 0 0 rgba(214,143,90,0.08)}
+    40%{transform:scale(1.05); box-shadow:0 20px 60px rgba(214,143,90,0.12)}
+    100%{transform:scale(1); box-shadow:0 0 0 0 rgba(214,143,90,0)}
+  }
+  .mountains .copy{ padding:2rem; }
+  .mountains h2{ font-size: clamp(20px, 3vw, 40px); margin:0 0 1rem 0; }
+  .mountains p{ opacity:.9; font-size:1.05rem; line-height:1.5; }
+
+  /* parallax mountains scenic (CSS layers) */
+  .parallax{
+    position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  }
+  .parallax .layer{
+    position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+    width:160%; height:60vh; background-repeat:no-repeat; background-position:center bottom;
+    opacity:0.14; filter: blur(12px);
+  }
+  .parallax .l1{ background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600"><path fill="%23020b11" d="M0,400 C400,300 600,350 900,300 1200,250 1600,350 1600,350 L1600,600 L0,600 Z"/></svg>'); bottom:-10vh; transform:translateX(-50%) scale(1.04) }
+  .parallax .l2{ background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600"><path fill="%23132a2f" d="M0,420 C350,320 600,360 900,330 1200,300 1600,380 1600,380 L1600,600 L0,600 Z"/></svg>'); bottom:-4vh; opacity:0.12; filter: blur(8px) }
+
+  /* Movies & Web Series */
+  .movies{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1.5rem; background: linear-gradient(180deg,#07101a,#001217);
+    padding:3rem;
+  }
+  .reel{
+    width:100%; max-width:1100px; height:360px; position:relative; overflow:hidden;
+    border-radius:14px; box-shadow: 0 40px 90px rgba(0,0,0,0.6);
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,0.04);
+    background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));
+  }
+  .poster{
+    width:220px; height:320px; border-radius:8px; margin:0 12px; flex:0 0 auto;
+    transform-origin:center; transform: translateX(-120%) rotate(-6deg);
+    animation: poster-enter 1200ms ease forwards;
+    background-size:cover; background-position:center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.04);
+    position:relative;
+  }
+  .poster:nth-child(2){ animation-delay: 200ms }
+  .poster:nth-child(3){ animation-delay: 400ms }
+  .poster::after{
+    content:""; position:absolute; inset:0; border-radius:8px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.03);
+  }
+  @keyframes poster-enter{
+    0%{transform: translateX(-140%) rotate(-12deg) scale(.92); opacity:0}
+    60%{opacity:1; transform: translateX(0) rotate(0) scale(1.03)}
+    100%{transform: translateX(0) rotate(0) scale(1)}
+  }
+  .reel .glow-border{
+    position:absolute; inset:6px; border-radius:10px;
+    pointer-events:none; mix-blend-mode:screen;
+    box-shadow: 0 0 110px rgba(214,143,90,0.07);
+    border: 1px solid rgba(214,143,90,0.02);
+  }
+  .movies p{ max-width:860px; text-align:center; margin:0 auto; font-size:1.05rem; }
+
+  /* memories */
+  .memories-grid{
+    display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:20px;
+    width:100%; max-width:1200px; margin-top:1.5rem;
+  }
+  .mem-card{
+    height:260px; border-radius:12px; overflow:hidden; position:relative;
+    transform-origin:center; transform: perspective(900px) rotateY(15deg) translateY(30px) scale(.98);
+    opacity:0; animation: mem-enter 700ms ease forwards;
+  }
+  .mem-card img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mem-card:nth-child(1){ animation-delay:120ms }
+  .mem-card:nth-child(2){ animation-delay:260ms }
+  .mem-card:nth-child(3){ animation-delay:420ms }
+  .mem-card:nth-child(4){ animation-delay:600ms }
+  @keyframes mem-enter{
+    0%{opacity:0; transform: perspective(900px) rotateY(25deg) translateY(40px) scale(.96)}
+    60%{opacity:1; transform: perspective(900px) rotateY(-6deg) translateY(0) scale(1.02)}
+    100%{opacity:1; transform: perspective(900px) rotateY(0) translateY(0) scale(1)}
+  }
+
+  /* final dedication */
+  .final{
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1.25rem;
+    background: radial-gradient(circle at 50% 30%, rgba(255,220,200,0.06), transparent 12%), #020205;
+  }
+  .final h1{
+    font-size: clamp(30px, 6vw, 84px); letter-spacing:4px; text-align:center;
+    text-shadow: 0 20px 40px rgba(214,143,90,0.12);
+  }
+  .final .big{
+    font-size: clamp(36px, 8vw, 140px);
+    font-weight:900;
+    color: #fff;
+    text-shadow: 0 18px 60px rgba(214,143,90,0.18), 0 2px 0 rgba(0,0,0,0.35);
+    transform: translateY(30px); opacity:0; animation: final-entrance 1300ms ease forwards 800ms;
+  }
+  @keyframes final-entrance{
+    0%{opacity:0; transform: translateY(120px) scale(.94)}
+    60%{opacity:1; transform:translateY(-8px) scale(1.02)}
+    100%{opacity:1; transform:translateY(0) scale(1)}
+  }
+
+  /* fireworks (simple CSS particles) */
+  .fireworks{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1 }
+  .spark{
+    position:absolute; width:6px; height:6px; border-radius:50%; opacity:0;
+    animation: spark 1500ms ease-in-out infinite;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0 20%, rgba(255,200,160,1) 45%, rgba(214,143,90,0.2) 100%);
+    box-shadow: 0 0 14px rgba(214,143,90,0.22);
+  }
+  @keyframes spark{
+    0%{opacity:0; transform:translateY(0) scale(.6)}
+    10%{opacity:1}
+    50%{transform:translateY(-200px) scale(1.2)}
+    100%{opacity:0; transform:translateY(-360px) scale(.3)}
+  }
+
+  /* navigation controls */
+  .nav-arrows{
+    position:fixed; right:24px; top:50%; transform:translateY(-50%); z-index:40;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .nav-arrows button{
+    background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.04);
+    color:var(--white); padding:12px 14px; border-radius:10px; cursor:pointer;
+    backdrop-filter: blur(6px); transition: all 160ms ease;
+  }
+  .nav-arrows button:hover{ transform: translateX(6px) }
+
+  /* page indicator */
+  .pager{
+    position:fixed; left:24px; top:50%; transform:translateY(-50%); z-index:40;
+    display:flex; flex-direction:column; gap:8px; align-items:center;
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; background:transparent; border:1px solid rgba(255,255,255,0.06); }
+  .dot.active{ background: linear-gradient(180deg,#ffdeca,#d68f5a); box-shadow: 0 6px 18px rgba(214,143,90,0.12); transform:scale(1.18) }
+
+  /* play music button fallback */
+  .play-fallback{
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:45;
+    background: linear-gradient(90deg,#d68f5a,#ffb88c); color:#040404; padding:12px 18px; border-radius:999px;
+    display:none; font-weight:700; border:none; cursor:pointer; box-shadow: 0 8px 30px rgba(214,143,90,0.18);
+  }
+
+  /* accessibility */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+  }
+
+  /* small screens */
+  @media (max-width:900px){
+    .mountains{ grid-template-columns:1fr; padding:2rem; gap:1rem; }
+    .reel{ height:300px }
+    .poster{ width:160px; height:230px }
+    .mem-card{ height:200px }
+    .nav-arrows{ right:12px }
+    .pager{ left:12px }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="slides" id="slides">
+
+    <!-- Intro Slide -->
+    <section class="slide intro" id="slide-0" aria-label="Intro">
+      <div class="bg-fire-ice" aria-hidden="true"></div>
+      <div class="cinema-overlay" aria-hidden="true"></div>
+
+      <h1 class="title" aria-hidden="false">
+        <span class="bar">ABINASH</span>
+        &nbsp;
+        <span class="bar">PRASAD</span>
+        <div class="glitch-bars" aria-hidden="true"></div>
+      </h1>
+      <div class="subtitle">A Cinematic Love Presentation</div>
+    </section>
+
+    <!-- Mountains Slide -->
+<section class="slide mountains" id="slide-1" aria-label="Mountains">
+  <div class="parallax" id="parallax">
+    <div class="layer l1" data-speed="0.2"></div>
+    <div class="layer l2" data-speed="0.4"></div>
+  </div>
+
+  <div class="photo pulse" style="z-index:2;">
+    <!-- Replace with real image path: assets/abinash.jpg -->
+    <img src="iNTRO.png" alt="Abinash on the mountains" style="width:100%;height:100%;object-fit:cover;display:block">
+  </div>
+
+  <div class="copy" style="z-index:2;">
+    <h2>Your Love for Mountains</h2>
+    <p style="opacity:.95; font-size:clamp(16px,2vw,22px); max-width:650px; margin:1rem auto; line-height:1.6;">
+      Like the mountains, strong and timeless.  
+      But what makes my heart race is not the peaks… it’s you.  
+    </p>
+    <p style="opacity:.95; font-size:clamp(16px,2vw,22px); max-width:650px; margin:1rem auto; line-height:1.6; font-style:italic;">
+      You stand tall like the Himalayas, yet your smile is softer than the snow.  
+      Every glance at you feels like I’ve reached the summit of my happiest dream.  
+      And if I could choose between the mountains and you, Abinash—  
+      I’d still pick you, a thousand times over. ❤️
+    </p>
+  </div>
+</section>
+
+
+    <!-- Movies Slide -->
+<section class="slide movies" id="slide-2" aria-label="Our Movie Nights">
+  <h2 style="margin:0; font-size:clamp(22px,3.5vw,42px); font-family:'Cinzel',serif; letter-spacing:2px; text-shadow:0 0 12px rgba(255,255,255,0.4)">
+    Our Movie Nights 🎬
+  </h2>
+
+  <div class="reel" role="region" aria-label="Movie reel">
+    <!-- Game of Thrones Poster -->
+    <div class="poster" style="background-image:url('https://static.hbo.com/game-of-thrones-1-1920x1080.jpg'); background-size:cover; background-position:center;">
+      <div class="overlay-text">Game of Thrones - Dragons & Destiny</div>
+    </div>
+
+    <!-- Breaking Bad Poster -->
+    <div class="poster" style="background-image:url('https://m.media-amazon.com/images/S/pv-target-images/403a711032b22fe9771b57e5eb23a955ffc3d39aa5adde7b9a297fd6b2677a54.jpg'); background-size:cover; background-position:center;">
+      <div class="overlay-text">Breaking Bad - Heisenberg Legacy</div>
+    </div>
+
+    <!-- Custom Favorites Poster -->
+    <div class="poster" style="background-image:url('https://m.media-amazon.com/images/S/pv-target-images/85f1ce4200099e4c1b21037fec6dc3eb270a4ff6d6c9101294a0b1d0343d2d59.jpg'); background-size:cover; background-position:center;">
+      <div class="overlay-text">Our Timeless Favorites</div>
+    </div>
+
+    <div class="glow-border" aria-hidden="true"></div>
+  </div>
+
+  <p style="font-size:clamp(16px,2vw,22px); max-width:700px; margin:2rem auto 0; line-height:1.6; font-style:italic; color:#f0f0f0; text-shadow:0 0 8px rgba(0,0,0,0.7)">
+    From dragons to Heisenberg, every story reminds me of us.  
+    In every plot twist, I see the strength of our bond.  
+    No matter the season, you’re the best part of my show called life.  
+  </p>
+</section>
+
+
+   <!-- Memories Slide --> <section class="slide" id="slide-3" aria-label="Our Memories"> <div style="position:relative; width:100%; max-width:1200px; margin:auto; text-align:center;"> <h2 style="margin-bottom:1rem">Our Memories</h2> <p style="max-width:820px; margin:0 auto 1rem auto; opacity:.9">Every memory with you is magic.</p> <div class="memories-grid" aria-live="polite"> <!-- Replace src with your real photos --> <div class="mem-card"><img src="1st.jpg" alt="Me You and Sashti"></div> <div class="mem-card"><img src="2nd.jpg" alt="Me calling you oye chikhne"></div> <div class="mem-card"><img src="3rd.jpg" alt="Goofiest of all"></div> <div class="mem-card"><img src="4th.jpg" alt="My Favourite"></div> <div class="mem-card"><img src="5th.jpg" alt="I LOVE YOU"></div> </div> </div> <div class="cinema-overlay" aria-hidden="true"></div> <!-- subtle hearts background --> <svg style="position:absolute; inset:auto 0 10% 0; width:100%; height:60%; pointer-events:none; opacity:.06" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"> <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd2b2"/></linearGradient></defs> <g fill="url(#g)"><text x="50" y="22" font-size="12" text-anchor="middle">❤ ❤ ❤ ❤ ❤</text></g> </svg> </section>
+
+
+    <!-- Final Dedication Slide -->
+<section class="slide final" id="slide-4" aria-label="Final Dedication" style="position:relative; overflow:hidden; background:#0b0b0b; color:#fff; padding:5rem 2rem; text-align:center;">
+  <div style="z-index:2; position:relative; max-width:800px; margin:auto;">
+    <div style="font-weight:800; font-size:20px; letter-spacing:3px; color:#ffdcbf; margin-bottom:1rem; text-shadow:0 0 12px rgba(255,220,191,0.6)">
+      You Are My Forever ❤️
+    </div>
+
+    <div class="big" style="font-size:clamp(48px,6vw,96px); font-weight:900; letter-spacing:5px; text-shadow:0 0 20px #ff7f7f,0 0 30px #ff4f4f; margin-bottom:1rem;">
+      I LOVE YOU
+    </div>
+
+    <p style="font-size:clamp(18px,2.5vw,24px); line-height:1.6; opacity:.95; margin-bottom:2rem; font-style:italic;">
+      For all the nights we watched stories together,  
+      And all the mornings we’ve yet to see — this is for you.  
+    </p>
+
+    <!-- Poem & Proposal -->
+    <div style="font-size:clamp(18px,2.2vw,24px); line-height:1.8; opacity:.95; max-width:700px; margin:auto; color:#ffdcbf;">
+      <p>In the story of my life, you are my favorite chapter,</p>
+      <p>The plot twist I never saw coming, yet I needed after.</p>
+      <p>Through dragons and battles, through storms and rain,</p>
+      <p>Every moment with you feels like sunshine after pain.</p>
+      <p style="margin-top:1rem; font-weight:700; font-size:1.2em; color:#ff7f7f;">
+        Abinash, will you be my date for all the tomorrows and all the dreams I want to share? ❤️
+      </p>
+    </div>
+  </div>
+
+  <!-- Fireworks -->
+  <div class="fireworks" aria-hidden="true"></div>
+
+  <!-- Romantic Audio -->
+  <audio id="love-audio" preload="auto" src="assets/i_love_you.mp3"></audio>
+</section>
+
+
+<script>
+/* Simple slide nav + parallax + music handling + fireworks */
+(function(){
+  const slidesContainer = document.getElementById('slides');
+  const sections = Array.from(document.querySelectorAll('section.slide'));
+  const dots = Array.from(document.querySelectorAll('.dot'));
+  const upBtn = document.getElementById('upBtn');
+  const downBtn = document.getElementById('downBtn');
+  const audio = document.getElementById('love-audio');
+  const playFallback = document.getElementById('playFallback');
+
+  let current = 0;
+  const visibleIndex = () => current;
+
+  function updateUI(){
+    dots.forEach(d => d.classList.remove('active'));
+    const idx = Math.max(0, Math.min(sections.length-1, current));
+    dots[idx].classList.add('active');
+
+    // attempt to play audio when on last slide
+    if(idx === sections.length - 1){
+      attemptPlay();
+      playFallback.style.display = 'none';
+    } else {
+      // pause audio when leaving final
+      if(!audio.paused) audio.pause();
+    }
+  }
+
+  function scrollToIndex(i){
+    current = Math.max(0, Math.min(sections.length-1, i));
+    const el = sections[current];
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    updateUI();
+  }
+
+  upBtn.addEventListener('click', ()=> scrollToIndex(current-1));
+  downBtn.addEventListener('click', ()=> scrollToIndex(current+1));
+  dots.forEach(d => d.addEventListener('click', ()=> scrollToIndex(Number(d.dataset.index))));
+
+  // keyboard nav
+  window.addEventListener('keydown', e=>{
+    if(e.key === 'ArrowDown' || e.key === 'PageDown') scrollToIndex(current+1);
+    if(e.key === 'ArrowUp' || e.key === 'PageUp') scrollToIndex(current-1);
+  });
+
+  // wheel/scroll: update current based on visible section
+  let scrollTimeout;
+  slidesContainer.addEventListener('scroll', ()=>{
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(()=>{
+      const rects = sections.map(s => ({s, r: s.getBoundingClientRect()}));
+      const middle = window.innerHeight/2;
+      let closestIndex = 0;
+      let closestDist = Infinity;
+      rects.forEach((o, idx) => {
+        const dist = Math.abs((o.r.top + o.r.bottom)/2 - middle);
+        if(dist < closestDist){ closestDist = dist; closestIndex = idx; }
+      });
+      current = closestIndex;
+      updateUI();
+    }, 80);
+  });
+
+  // parallax effect on mountain parallax layers
+  const parallax = document.getElementById('parallax');
+  if(parallax){
+    window.addEventListener('mousemove', e=>{
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cx = (e.clientX - w/2) / w;
+      const cy = (e.clientY - h/2) / h;
+      const layers = parallax.querySelectorAll('.layer');
+      layers.forEach((L, i) => {
+        const speed = parseFloat(L.dataset.speed) || (0.1 + i*0.05);
+        L.style.transform = `translateX(${cx * speed * 60}px) translateY(${cy * speed * 20}px)`;
+      });
+    });
+    // small parallax on scroll
+    slidesContainer.addEventListener('scroll', ()=>{
+      const r = parallax.getBoundingClientRect();
+      const t = r.top;
+      const speedA = Math.max(0, 1 - Math.abs(t)/(window.innerHeight*1.5));
+      parallax.style.opacity = 0.6 * speedA;
+    });
+  }
+
+  // Poster flying animation subtle loop (re-play)
+  setInterval(()=>{
+    const posters = document.querySelectorAll('.poster');
+    posters.forEach((p, i)=> {
+      p.style.animation = 'none';
+      void p.offsetWidth;
+      p.style.animation = `poster-enter 1000ms ease forwards ${i*140}ms`;
+    });
+  }, 6000);
+
+  // Fireworks: create many sparks on the final slide
+  function createFireworks(){
+    const fireZone = document.querySelector('.fireworks');
+    if(!fireZone) return;
+    // clear
+    fireZone.innerHTML = '';
+    const count = 18;
+    for(let i=0;i<count;i++){
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = (10 + Math.random()*80) + '%';
+      s.style.bottom = (Math.random()*20 + 10) + '%';
+      s.style.animationDelay = (Math.random()*900) + 'ms';
+      s.style.opacity = 0;
+      s.style.transform = 'translateY(0)';
+      fireZone.appendChild(s);
+    }
+  }
+  createFireworks();
+
+  // Music play attempt when final slide visible
+  async function attemptPlay(){
+    if(!audio) return;
+    try{
+      // try to unmute and play
+      audio.currentTime = 0;
+      audio.volume = 0.95;
+      await audio.play();
+    }catch(err){
+      // autoplay blocked — show fallback play button
+      playFallback.style.display = 'inline-block';
+    }
+  }
+
+  playFallback.addEventListener('click', async ()=>{
+    try{
+      await audio.play();
+      playFallback.style.display = 'none';
+    }catch(e){
+      alert('Playback blocked — please interact with the page (tap/click) then press play.');
+    }
+  });
+
+  // on load, set initial UI
+  updateUI();
+
+  // make title glitch bars move randomly occasionally for "glitch" vibe
+  setInterval(()=>{
+    const bars = document.querySelector('.glitch-bars');
+    if(!bars) return;
+    bars.style.opacity = (Math.random()*0.25 + 0.12).toFixed(2);
+    bars.style.transform = `translateX(${(Math.random()*-220)}px)`;
+  }, 2400);
+
+  // Make sure keyboard focus accessible: go to first slide on tab load
+  window.addEventListener('load', ()=> sections[0].focus && sections[0].focus());
+
+  // Try to detect mobile swipe for convenience
+  let touchStartY = null;
+  slidesContainer.addEventListener('touchstart', e=> touchStartY = e.touches[0].clientY);
+  slidesContainer.addEventListener('touchend', e=>{
+    const endY = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : null;
+    if(touchStartY !== null && endY !== null){
+      const d = touchStartY - endY;
+      if(Math.abs(d) > 50){
+        if(d > 0) scrollToIndex(current+1); else scrollToIndex(current-1);
+      }
+    }
+    touchStartY = null;
+  });
+
+})();
+</script>
+</body>
+</html>
